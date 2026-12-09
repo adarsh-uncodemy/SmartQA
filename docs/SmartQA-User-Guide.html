@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f97316">
+  <meta name="description" content="Complete SmartQA user guide: installation, failure analysis, test cases, test runs, reports, settings, backups, and troubleshooting.">
+  <title>SmartQA — Complete User Guide</title>
+  <style>
+    :root{
+      --orange:#f97316;--orange-dark:#ea580c;--orange-deep:#c2410c;--orange-soft:#fff1e7;--orange-pale:#fff8f3;
+      --ink:#22252b;--muted:#667085;--line:#f0e2d8;--surface:#fff;--surface-2:#fffaf6;--bg:#fffdfb;
+      --green:#15803d;--green-bg:#ecfdf3;--red:#b42318;--red-bg:#fff1f0;--blue:#175cd3;--blue-bg:#eff8ff;
+      --shadow:0 18px 50px rgba(111,57,20,.08);--radius:18px;--sidebar:270px;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:94px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65}
+    button,input{font:inherit}a{color:var(--orange-dark);text-decoration:none}a:hover{text-decoration:underline}button{cursor:pointer}
+    .top-progress{position:fixed;top:0;left:0;z-index:1000;height:3px;width:0;background:linear-gradient(90deg,var(--orange),#ffb36c);box-shadow:0 0 12px rgba(249,115,22,.35)}
+    .topbar{height:70px;position:sticky;top:0;z-index:100;background:rgba(255,255,255,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.04em;font-size:20px;color:var(--ink)}.brand-mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--orange),var(--orange-dark));display:grid;place-items:center;color:#fff;box-shadow:0 7px 16px rgba(249,115,22,.23)}.brand-mark svg{width:20px;height:20px}.brand span{color:var(--orange-dark)}.brand small{font-size:10px;letter-spacing:.08em;color:#a7a7a7;margin-left:5px;font-weight:700}
+    .top-actions{display:flex;align-items:center;gap:10px}.search-wrap{position:relative;width:min(340px,36vw)}.search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#9a7160;width:17px}.search-wrap input{width:100%;height:42px;border:1px solid var(--line);border-radius:12px;background:#fffaf6;padding:0 14px 0 40px;outline:0;color:var(--ink)}.search-wrap input:focus{border-color:#f7a66d;box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+    .btn{border:1px solid var(--line);border-radius:11px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:750;font-size:13px;background:white;color:#513322;transition:.2s}.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(99,55,22,.08);text-decoration:none}.btn-primary{border-color:var(--orange);background:var(--orange);color:white}.btn-primary:hover{background:var(--orange-dark)}.btn svg{width:16px;height:16px}.menu-btn{display:none;background:#fff7f0;border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--orange-dark)}
+    .layout{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);gap:0}.sidebar{width:var(--sidebar);position:sticky;top:70px;height:calc(100vh - 70px);overflow:auto;border-right:1px solid var(--line);padding:28px 17px 35px 23px;background:#fff;align-self:start}.sidebar-label{font-size:10px;font-weight:850;letter-spacing:.15em;color:#b38c76;margin:0 0 12px 12px}.toc{display:grid;gap:4px}.toc a{padding:9px 11px;border-radius:10px;color:#6a5548;font-size:13px;font-weight:650;display:flex;align-items:center;gap:10px;border:1px solid transparent}.toc a:hover{background:var(--orange-pale);color:var(--orange-dark);text-decoration:none}.toc a.active{background:var(--orange-soft);border-color:#ffdfc7;color:var(--orange-deep);font-weight:800}.toc .num{width:21px;height:21px;display:grid;place-items:center;background:#fff;border:1px solid #f5e0d1;color:#a36a45;border-radius:7px;font-size:10px;font-weight:800}.toc a.active .num{background:var(--orange);border-color:var(--orange);color:#fff}.side-note{margin:28px 4px 0;padding:15px;border:1px solid #ffddc5;background:linear-gradient(135deg,#fff6ef,#fffdfb);border-radius:14px}.side-note strong{font-size:12px;display:block;margin-bottom:5px;color:#9a4314}.side-note p{font-size:11px;color:#8a6d5c;margin:0;line-height:1.55}.side-note .side-tag{display:inline-flex;background:#fff;border:1px solid #f5d8c1;color:#b45309;border-radius:999px;padding:3px 8px;font-size:9px;font-weight:850;letter-spacing:.08em;margin-bottom:9px}
+    main{min-width:0;padding:34px clamp(22px,4vw,64px) 80px}.hero{position:relative;overflow:hidden;border-radius:26px;padding:42px clamp(25px,4vw,55px);background:linear-gradient(120deg,#fff2e7 0%,#fff9f4 54%,#fff 100%);border:1px solid #ffdfc7;box-shadow:var(--shadow)}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.hero:before{width:360px;height:360px;right:-100px;top:-185px;border:1px solid rgba(249,115,22,.16);box-shadow:0 0 0 35px rgba(249,115,22,.035),0 0 0 75px rgba(249,115,22,.025)}.hero:after{width:190px;height:190px;right:95px;bottom:-135px;background:rgba(249,115,22,.055)}.hero-content{position:relative;z-index:1;max-width:790px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--orange-deep);font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;background:#fff;border:1px solid #ffddc4;padding:7px 11px;border-radius:999px}.eyebrow .dot{width:7px;height:7px;background:var(--orange);border-radius:50%;box-shadow:0 0 0 4px rgba(249,115,22,.12)}h1{font-size:clamp(34px,4.2vw,54px);line-height:1.08;letter-spacing:-.055em;margin:18px 0 14px;max-width:730px}.hero p{font-size:16px;line-height:1.75;color:#755d4d;max-width:690px;margin:0}.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}.meta-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #f4d9c5;border-radius:9px;background:rgba(255,255,255,.8);font-size:11px;font-weight:750;color:#79513a}.meta-chip svg{width:14px;height:14px;color:var(--orange-dark)}
+    .notice{display:flex;gap:12px;padding:15px 17px;border:1px solid #ffdfbd;background:#fff9f1;border-radius:14px;margin:22px 0 28px;color:#76543f}.notice .notice-icon{flex:0 0 28px;width:28px;height:28px;border-radius:9px;background:#ffead7;color:#c65a13;display:grid;place-items:center}.notice svg{width:16px;height:16px}.notice strong{color:#9a4211}.notice p{margin:2px 0 0;font-size:13px;line-height:1.65}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:21px 0 34px}.stat{border:1px solid var(--line);background:#fff;border-radius:15px;padding:16px;box-shadow:0 5px 18px rgba(79,50,29,.025)}.stat strong{display:block;font-size:23px;letter-spacing:-.04em;color:var(--orange-dark)}.stat span{display:block;font-size:11px;color:var(--muted);font-weight:650;margin-top:3px}
+    .doc-section{padding-top:16px;margin-top:35px}.section-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:17px}.section-num{flex:0 0 38px;height:38px;border-radius:13px;display:grid;place-items:center;background:var(--orange-soft);color:var(--orange-dark);font-size:14px;font-weight:900;border:1px solid #ffddc5}.section-head h2{font-size:26px;letter-spacing:-.04em;line-height:1.2;margin:3px 0 6px}.section-head p{font-size:13px;color:var(--muted);margin:0;max-width:780px}.subhead{font-size:18px;letter-spacing:-.025em;margin:24px 0 10px}.paragraph{font-size:14px;color:#555b65;margin:10px 0;line-height:1.8}.muted{color:var(--muted)}
+    .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:15px 0}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 5px 18px rgba(79,50,29,.025)}.card h3{margin:0 0 7px;font-size:14px;letter-spacing:-.015em}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}.card-icon{width:32px;height:32px;border-radius:10px;background:var(--orange-soft);color:var(--orange-dark);display:grid;place-items:center;margin-bottom:12px}.card-icon svg{width:17px;height:17px}.callout{border-left:3px solid var(--orange);background:#fff8f2;padding:13px 15px;border-radius:0 11px 11px 0;color:#75543f;margin:15px 0;font-size:13px}.callout strong{color:#9a4314}.callout.blue{border-color:#60a5fa;background:var(--blue-bg);color:#344e70}.callout.green{border-color:#4ade80;background:var(--green-bg);color:#285c3a}.callout.red{border-color:#f87171;background:var(--red-bg);color:#7d3834}
+    .steps{display:grid;gap:11px;margin:16px 0}.step{display:grid;grid-template-columns:35px minmax(0,1fr);gap:13px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#fff}.step-num{width:32px;height:32px;border-radius:10px;background:var(--orange);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center}.step h3{font-size:13px;margin:0 0 4px}.step p{font-size:12px;color:var(--muted);margin:0;line-height:1.7}.step ul{margin:7px 0 0;padding-left:18px;color:#667085;font-size:12px}.step li{margin:4px 0}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin:15px 0;background:#fff}table{border-collapse:collapse;width:100%;min-width:600px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #f3ebe5;font-size:12px;vertical-align:top}th{background:#fff6ee;color:#9a5832;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:850}td{color:#56606d}tr:last-child td{border-bottom:0}td strong{color:#31363e}.tag{display:inline-flex;align-items:center;white-space:nowrap;padding:4px 7px;border-radius:999px;font-size:10px;font-weight:800;background:#fff1e7;color:#b45309}.tag.high{background:#fff3e0;color:#a14b08}.tag.critical{background:#fff0ef;color:#b42318}.tag.medium{background:#eef4ff;color:#315f9a}
+    .codebox{margin:14px 0 18px;border-radius:14px;overflow:hidden;border:1px solid #33313a;background:#211f25;box-shadow:0 8px 22px rgba(24,18,13,.08)}.codehead{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:#2b2830;border-bottom:1px solid #3c3842;color:#d4d0d8;font-size:10px;font-weight:750;letter-spacing:.05em}.copy-btn{border:1px solid #57505e;background:#39333d;color:#fff;border-radius:7px;font-size:10px;padding:5px 9px}.copy-btn:hover{background:#514653}.codebox pre{margin:0;padding:15px;overflow:auto;color:#f8e9d8;font-size:12px;line-height:1.7;white-space:pre}.inline-code{background:#fff1e7;color:#a3440b;border:1px solid #ffe0ca;border-radius:5px;padding:2px 5px;font-size:.9em}
+    .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:18px 0}.flow-item{position:relative;text-align:center;padding:15px 9px;border:1px solid #ffdfc7;background:linear-gradient(180deg,#fff8f2,#fff);border-radius:13px}.flow-item:not(:last-child):after{content:"›";position:absolute;right:-10px;top:50%;transform:translateY(-50%);z-index:1;width:18px;height:22px;background:#fff;color:var(--orange-dark);font-weight:900;font-size:20px}.flow-item b{display:block;font-size:12px;margin:7px 0 3px}.flow-item span{display:block;color:var(--muted);font-size:10px;line-height:1.45}.flow-icon{margin:auto;width:30px;height:30px;border-radius:9px;background:#ffe9d8;color:#c85b14;display:grid;place-items:center}.flow-icon svg{width:16px;height:16px}
+    details{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#fff;overflow:hidden}summary{list-style:none;cursor:pointer;padding:13px 15px;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#343941}summary::-webkit-details-marker{display:none}summary:after{content:"+";width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:var(--orange-soft);color:var(--orange-dark);font-size:17px;line-height:1}details[open] summary:after{content:"−"}details .detail-body{padding:0 15px 15px;color:#606a76;font-size:12px;line-height:1.75}details .detail-body p{margin:5px 0 10px}details .detail-body ul{padding-left:18px;margin:5px 0}
+    .checklist{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}.checklist li{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:#59616b}.checklist svg{width:16px;height:16px;flex:0 0 16px;color:var(--green);margin-top:2px}
+    .kbd{font-family:ui-monospace,SFMono-Regular,monospace;background:#f8f1ec;border:1px solid #eaded5;border-bottom-width:2px;border-radius:5px;padding:2px 5px;color:#75513c;font-size:10px}
+    .footer{margin-top:55px;padding:25px 0 10px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:center;color:#887568;font-size:11px}.footer strong{color:#a84e16}.back-top{position:fixed;right:24px;bottom:24px;width:43px;height:43px;border:0;border-radius:13px;background:var(--orange);color:#fff;box-shadow:0 9px 22px rgba(249,115,22,.3);display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}.back-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top svg{width:18px}
+    .empty-search{display:none;text-align:center;border:1px dashed #f3c49f;background:#fffaf6;border-radius:14px;padding:32px;color:#9b6b4c;margin:15px 0}.empty-search.show{display:block}.empty-search strong{display:block;color:#9a4211}.hidden-by-search{display:none!important}
+    @media(max-width:1040px){:root{--sidebar:235px}.topbar{padding:0 22px}main{padding-left:30px;padding-right:30px}.flow{grid-template-columns:repeat(3,1fr)}.flow-item:nth-child(3):after{display:none}}
+    @media(max-width:760px){.topbar{height:62px;padding:0 14px}.brand{font-size:18px}.menu-btn{display:inline-flex}.top-actions{gap:6px}.search-wrap{width:min(45vw,240px)}.search-wrap input{height:38px;font-size:12px}.top-actions .btn span{display:none}.top-actions .btn{width:39px;height:39px;padding:0}.layout{display:block}.sidebar{position:fixed;z-index:200;left:0;top:62px;height:calc(100vh - 62px);width:275px;transform:translateX(-105%);transition:transform .22s;box-shadow:14px 0 34px rgba(50,30,20,.12)}.sidebar.open{transform:translateX(0)}main{padding:20px 16px 60px}.hero{padding:28px 22px;border-radius:19px}.hero p{font-size:14px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px}.stat strong{font-size:20px}.section-head h2{font-size:23px}.card-grid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,1fr)}.flow-item:nth-child(2):after,.flow-item:nth-child(4):after{display:none}.flow-item:nth-child(3):after{display:block}.footer{align-items:flex-start;flex-direction:column}.notice{margin:17px 0 21px}}
+    @media(max-width:430px){.search-wrap{width:38vw}.search-wrap input{padding-left:34px}.search-wrap svg{left:10px}.brand small{display:none}.flow{grid-template-columns:1fr 1fr}.meta-chip{font-size:10px}.hero-meta{gap:6px}}
+    @media print{.topbar,.sidebar,.back-top,.top-progress,.top-actions,.search-wrap,.copy-btn{display:none!important}.layout{display:block}main{padding:0 18px}.hero{box-shadow:none;break-inside:avoid}.doc-section{break-inside:auto}.card,.step,.table-wrap,details{break-inside:avoid;box-shadow:none}.doc-section{margin-top:18px}.footer{margin-top:25px}body{background:#fff;font-size:11px}a{color:inherit;text-decoration:none}.flow-item{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <div class="top-progress" id="topProgress"></div>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="menu-btn" id="menuBtn" aria-label="Open guide navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <a class="brand" href="#top" aria-label="SmartQA guide home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8 5 5m11 3 3-3M7 13H4m16 0h-3M9 17l-2 3m8-3 2 3"/><path d="M7 12a5 5 0 1 1 10 0v3a5 5 0 0 1-10 0z"/><path d="M10 12h.01M14 12h.01"/></svg></span>smart<span>qa</span><small>USER GUIDE</small></a>
+    </div>
+    <div class="top-actions">
+      <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="guideSearch" type="search" placeholder="Search this guide…" aria-label="Search this guide"></div>
+      <button class="btn" id="printBtn" title="Print or save as PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7z"/></svg><span>Print / PDF</span></button>
+    </div>
+  </header>
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-label">GUIDE CONTENTS</div>
+      <nav class="toc" id="toc">
+        <a href="#overview" class="active"><span class="num">00</span> Overview</a>
+        <a href="#quickstart"><span class="num">01</span> Install & start</a>
+        <a href="#workspace"><span class="num">02</span> Workspace tour</a>
+        <a href="#workflow"><span class="num">03</span> Daily workflow</a>
+        <a href="#analyzer"><span class="num">04</span> Failure analyzer</a>
+        <a href="#categories"><span class="num">05</span> Failure categories</a>
+        <a href="#testcases"><span class="num">06</span> Test cases</a>
+        <a href="#testruns"><span class="num">07</span> Test runs</a>
+        <a href="#reports"><span class="num">08</span> Reports</a>
+        <a href="#settings"><span class="num">09</span> Settings & backups</a>
+        <a href="#data"><span class="num">10</span> Data & privacy</a>
+        <a href="#troubleshooting"><span class="num">11</span> Troubleshooting</a>
+        <a href="#technical"><span class="num">12</span> Technical reference</a>
+        <a href="#backend"><span class="num">13</span> Real AI & automation</a>
+      </nav>
+      <div class="side-note"><span class="side-tag">IMPORTANT</span><strong>Frontend demo edition</strong><p>SmartQA currently analyzes logs locally using pattern rules and creates simulated test-run records. This guide labels the demo behavior clearly.</p></div>
+    </aside>
+    <main>
+      <section class="hero" id="overview" data-searchable>
+        <div class="hero-content">
+          <span class="eyebrow"><span class="dot"></span> COMPLETE PRODUCT GUIDE</span>
+          <h1>Everything you need to use <span style="color:var(--orange-dark)">SmartQA.</span></h1>
+          <p>Learn how to install the application, inspect failed test logs, understand suggested fixes, manage test cases, create demo runs, review quality reports, and protect your workspace data.</p>
+          <div class="hero-meta">
+            <span class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg> 10–15 min read</span>
+            <span class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Step-by-step workflows</span>
+            <span class="meta-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h7"/></svg> Standalone HTML guide</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="notice"><div class="notice-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-8h.01"/></svg></div><div><strong>Know what this version does.</strong><p>The delivered SmartQA frontend is fully interactive for local workflows, but it is not connected to a hosted AI model or real Playwright/Selenium/Cypress runner. Log analysis uses an in-browser rule engine; test runs are simulations. The guide distinguishes implemented features from future backend integrations.</p></div></div>
+
+      <div class="stats" aria-label="SmartQA quick facts">
+        <div class="stat"><strong>8</strong><span>Built-in failure categories</span></div>
+        <div class="stat"><strong>5 MB</strong><span>Maximum log upload size</span></div>
+        <div class="stat"><strong>12 chars</strong><span>Minimum log input length</span></div>
+        <div class="stat"><strong>Local</strong><span>Browser-based data storage</span></div>
+      </div>
+
+      <section class="doc-section" id="quickstart" data-searchable>
+        <div class="section-head"><span class="section-num">01</span><div><h2>Install and start SmartQA</h2><p>Run the React + Vite project locally on your computer.</p></div></div>
+        <p class="paragraph">SmartQA is a frontend application. You need Node.js and npm to install the project dependencies and start the Vite development server.</p>
+        <div class="card-grid">
+          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg></div><h3>Required software</h3><p>Node.js 18 or later (Node.js 20+ recommended), npm 9+, and a modern browser such as Chrome, Edge, Firefox, or Safari.</p></article>
+          <article class="card"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="m7 9 3 3-3 3m5 0h5"/></svg></div><h3>Recommended editor</h3><p>Visual Studio Code or another editor that supports JavaScript, JSX, and integrated terminal commands.</p></article>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><div><h3>Extract the project ZIP</h3><p>Download and extract <strong>SmartQA-Frontend.zip</strong>. Open the extracted <span class="inline-code">smartqa</span> project folder in VS Code.</p></div></div>
+          <div class="step"><span class="step-num">2</span><div><h3>Open a terminal in the project folder</h3><p>In VS Code, choose <strong>Terminal → New Terminal</strong>. Confirm the terminal is in the folder containing <span class="inline-code">package.json</span>.</p></div></div>
+          <div class="step"><span class="step-num">3</span><div><h3>Install dependencies</h3><p>Run the command below. npm installs React, Vite, Lucide React, and the required development packages.</p><div class="codebox"><div class="codehead"><span>TERMINAL · INSTALL</span><button class="copy-btn">Copy command</button></div><pre><code>npm install</code></pre></div></div></div>
+          <div class="step"><span class="step-num">4</span><div><h3>Start the development server</h3><p>Run Vite. Keep this terminal window open while using the local development version.</p><div class="codebox"><div class="codehead"><span>TERMINAL · DEVELOPMENT</span><button class="copy-btn">Copy command</button></div><pre><code>npm run dev</code></pre></div></div></div>
+          <div class="step"><span class="step-num">5</span><div><h3>Open SmartQA in your browser</h3><p>Open the localhost URL printed in the terminal. Vite normally uses <span class="inline-code">http://localhost:5173</span>. If that port is busy, Vite may print a different port.</p></div></div>
+        </div>
+        <h3 class="subhead">Useful project commands</h3>
+        <div class="table-wrap"><table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody>
+          <tr><td><span class="inline-code">npm install</span></td><td>Install project dependencies.</td></tr>
+          <tr><td><span class="inline-code">npm run dev</span></td><td>Start the Vite development server.</td></tr>
+          <tr><td><span class="inline-code">npm test</span></td><td>Run the included diagnostic-engine tests using Node's built-in test runner.</td></tr>
+          <tr><td><span class="inline-code">npm run build</span></td><td>Create an optimized production build in the <span class="inline-code">dist/</span> folder.</td></tr>
+          <tr><td><span class="inline-code">npm run preview</span></td><td>Preview the production build locally after building.</td></tr>
+        </tbody></table></div>
+        <div class="callout green"><strong>Tip:</strong> To run the app again later, open the project folder and run <span class="inline-code">npm run dev</span>. You do not need to reinstall dependencies each time unless the dependencies have changed or <span class="inline-code">node_modules</span> is missing.</div>
+      </section>
+
+      <section class="doc-section" id="workspace" data-searchable>
+        <div class="section-head"><span class="section-num">02</span><div><h2>Understand the workspace</h2><p>The left navigation opens each working area. Data and UI preferences are stored locally in the current browser profile.</p></div></div>
+        <div class="card-grid">
+          <article class="card"><div class="card-icon">⌂</div><h3>Overview</h3><p>At-a-glance workspace health: test-case totals, pass rate, failures, flaky cases, recent run history, and shortcuts.</p></article>
+          <article class="card"><div class="card-icon">✦</div><h3>Failure analyzer</h3><p>Paste logs or upload a text log, run local diagnosis, read likely causes and fixes, and revisit saved analyses.</p></article>
+          <article class="card"><div class="card-icon">▤</div><h3>Test cases</h3><p>Create, edit, remove, search, filter, and update the status of test-case records. Export the list as CSV.</p></article>
+          <article class="card"><div class="card-icon">⚗</div><h3>Test runs</h3><p>Configure a simulated run, select suite/browser/environment labels, inspect run details, filter history, and export CSV.</p></article>
+          <article class="card"><div class="card-icon">▥</div><h3>Reports</h3><p>Review calculated execution totals, current test-case status distribution, recent run summaries, and a JSON export.</p></article>
+          <article class="card"><div class="card-icon">⚙</div><h3>Settings</h3><p>Change appearance, update the local display name, manage notification preferences, and import/export/reset workspace data.</p></article>
+        </div>
+        <p class="paragraph">The top bar includes the notification panel, theme/profile controls, and help access. On a smaller screen, use the menu button to open the navigation drawer.</p>
+      </section>
+
+      <section class="doc-section" id="workflow" data-searchable>
+        <div class="section-head"><span class="section-num">03</span><div><h2>Recommended daily workflow</h2><p>A typical path from a failed test to an organized quality record.</p></div></div>
+        <div class="flow">
+          <div class="flow-item"><div class="flow-icon">▤</div><b>Collect a log</b><span>Copy the first exception and stack trace</span></div>
+          <div class="flow-item"><div class="flow-icon">✦</div><b>Analyze failure</b><span>Find likely category and suggested fixes</span></div>
+          <div class="flow-item"><div class="flow-icon">✓</div><b>Update test case</b><span>Record status and ownership</span></div>
+          <div class="flow-item"><div class="flow-icon">⚗</div><b>Run test suite</b><span>Create a demo execution record</span></div>
+          <div class="flow-item"><div class="flow-icon">▥</div><b>Review & export</b><span>Check quality summary and save data</span></div>
+        </div>
+        <div class="callout"><strong>Suggested practice:</strong> Start from the earliest meaningful error in the log. Later exceptions may be cascading effects of the first failure. Remove secrets and customer information before analyzing or sharing any log.</div>
+      </section>
+
+      <section class="doc-section" id="analyzer" data-searchable>
+        <div class="section-head"><span class="section-num">04</span><div><h2>Use the Failure Analyzer</h2><p>The analyzer checks a log and presents likely patterns, probable causes, prioritised investigation steps, and illustrative code suggestions.</p></div></div>
+        <h3 class="subhead">Step-by-step instructions</h3>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><div><h3>Open Failure analyzer</h3><p>Select <strong>Failure analyzer</strong> from the left navigation. The input panel displays a log editor and four sample-log buttons.</p></div></div>
+          <div class="step"><span class="step-num">2</span><div><h3>Provide the failed test output</h3><p>Either paste text into the editor, choose one of the built-in sample logs, or click <strong>Upload log</strong> to select a local file.</p><ul><li>Accepted extensions include <span class="inline-code">.log</span>, <span class="inline-code">.txt</span>, <span class="inline-code">.json</span>, and <span class="inline-code">.out</span>; text MIME types are also accepted.</li><li>Maximum upload size: <strong>5 MB</strong>.</li><li>Minimum input length: <strong>12 characters</strong>.</li></ul></div></div>
+          <div class="step"><span class="step-num">3</span><div><h3>Click Analyze failure</h3><p>SmartQA scans the text in your browser. It matches known error patterns and ranks the matches using a simple rule-based score. The analyzer can return up to three findings.</p></div></div>
+          <div class="step"><span class="step-num">4</span><div><h3>Review the findings</h3><p>Expand each finding to see the category, severity, match score, likely root cause, recommended fixes, and suggested code or approach. Use <strong>Relevant log excerpt</strong> to inspect the nearby log context.</p></div></div>
+          <div class="step"><span class="step-num">5</span><div><h3>Copy or export the result</h3><p>Use the Copy button beside a code suggestion, or choose <strong>Export report</strong> to download a text report containing the findings and relevant log excerpt.</p></div></div>
+          <div class="step"><span class="step-num">6</span><div><h3>Reopen a previous analysis</h3><p>Use the Recent analyses panel on the right. You can filter the history by All, Critical, High, or Medium severity and reopen a saved analysis.</p></div></div>
+        </div>
+        <h3 class="subhead">How to understand an analysis</h3>
+        <div class="table-wrap"><table><thead><tr><th>Result field</th><th>Meaning</th><th>How to use it</th></tr></thead><tbody>
+          <tr><td><strong>Category</strong></td><td>The failure signature that most closely matched the supplied log.</td><td>Use it to choose the first area to investigate.</td></tr>
+          <tr><td><strong>Severity</strong></td><td>A triage label such as Critical, High, or Medium.</td><td>Prioritize investigation; it is not an SLA or incident classification.</td></tr>
+          <tr><td><strong>Confidence match</strong></td><td>A heuristic score derived from the number of matching text patterns.</td><td>Treat it as a match score only—not a validated probability or AI confidence.</td></tr>
+          <tr><td><strong>Likely root cause</strong></td><td>A common explanation associated with the matched error signature.</td><td>Verify the explanation against the application, trace, and environment.</td></tr>
+          <tr><td><strong>Recommended fixes</strong></td><td>Suggested investigation or remediation steps.</td><td>Try them in order and confirm the actual root cause before changing code.</td></tr>
+          <tr><td><strong>Suggested code</strong></td><td>An illustrative framework/code example.</td><td>Copy and adapt it; SmartQA does not modify your source files.</td></tr>
+        </tbody></table></div>
+        <div class="callout blue"><strong>Privacy note:</strong> The current analyzer processes the log in the browser. It does not upload the file or log text to a remote server. Saved analyses are retained in this browser's workspace storage.</div>
+        <h3 class="subhead">What to include in a useful log</h3>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> The first ERROR, exception, assertion, or timeout message.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> The stack trace around the failing line and test name/spec file.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Browser, framework, environment, build/commit, and timestamp when available.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Related request URL/status/response context for API failures, after removing private values.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="categories" data-searchable>
+        <div class="section-head"><span class="section-num">05</span><div><h2>Failure patterns SmartQA can detect</h2><p>The local pattern library contains eight built-in categories. The keywords shown below are examples, not an exhaustive list.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Failure category</th><th>Common log signals</th><th>What to investigate</th><th>Default severity</th></tr></thead><tbody>
+          <tr><td><strong>Synchronization / timeout</strong></td><td><span class="inline-code">timeout</span>, <span class="inline-code">timed out</span>, waiting for selector</td><td>Wait for a real UI state, inspect load/network timing, confirm the locator is still valid.</td><td><span class="tag high">High</span></td></tr>
+          <tr><td><strong>Locator / selector mismatch</strong></td><td><span class="inline-code">element not found</span>, strict mode violation, 0 elements</td><td>Check whether the element exists, avoid brittle selectors, verify uniqueness and scope.</td><td><span class="tag high">High</span></td></tr>
+          <tr><td><strong>Assertion mismatch</strong></td><td><span class="inline-code">Expected</span>, <span class="inline-code">Received</span>, AssertionError</td><td>Compare expected and actual values, inspect fixtures/API output, verify async state and product requirements.</td><td><span class="tag medium">Medium</span></td></tr>
+          <tr><td><strong>API / network failure</strong></td><td><span class="inline-code">AxiosError</span>, ECONNREFUSED, HTTP 5xx, network error</td><td>Inspect request/response, server health, environment config, database connectivity, and service logs.</td><td><span class="tag critical">Critical</span></td></tr>
+          <tr><td><strong>Null / undefined reference</strong></td><td>Cannot read property, undefined reading, null reference</td><td>Trace missing data, validate fixtures/contracts, add valid loading/empty states and defensive checks.</td><td><span class="tag high">High</span></td></tr>
+          <tr><td><strong>Authentication / authorization</strong></td><td>401 Unauthorized, 403 Forbidden, invalid token, JWT expired</td><td>Check login setup, token expiry, user roles/scopes, and environment-specific credentials.</td><td><span class="tag high">High</span></td></tr>
+          <tr><td><strong>Environment / configuration</strong></td><td>ENOENT, module not found, file not found, port already in use</td><td>Check dependency installation, config files, environment variables, service health, and ports.</td><td><span class="tag medium">Medium</span></td></tr>
+          <tr><td><strong>Potential flaky test</strong></td><td>Intermittent, randomly, race condition, sometimes fails</td><td>Repeat the test, compare traces, remove shared state, make setup deterministic, and wait on events.</td><td><span class="tag medium">Medium</span></td></tr>
+        </tbody></table></div>
+        <details><summary>What happens when no known pattern matches?</summary><div class="detail-body"><p>SmartQA returns an <strong>Unclassified failure</strong> finding with general debugging guidance. Include the first exception/error line, test name, stack trace, environment, and request/response context. A developer can add a new rule to <span class="inline-code">src/analyzer.js</span> and add a matching unit test.</p></div></details>
+        <details><summary>Can one log produce more than one finding?</summary><div class="detail-body"><p>Yes. The engine sorts matching patterns by its heuristic score and returns up to three findings. The top match is shown first. A category match is a signal for investigation, not proof that the cause is correct.</p></div></details>
+      </section>
+
+      <section class="doc-section" id="testcases" data-searchable>
+        <div class="section-head"><span class="section-num">06</span><div><h2>Manage test cases</h2><p>Use the Test cases page to maintain a local catalogue of quality checks.</p></div></div>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><div><h3>Open Test cases</h3><p>The summary row shows the total case count and current Passed, Failed, and Flaky counts. The table lists the case title, ID/owner, suite, priority, status, duration, and last-updated value.</p></div></div>
+          <div class="step"><span class="step-num">2</span><div><h3>Search and filter</h3><p>Use the search box to match the test-case ID, title, suite, or owner. Use the status tabs to filter by All, Passed, Failed, Flaky, or Blocked. The filter reset button clears the search and restores All.</p></div></div>
+          <div class="step"><span class="step-num">3</span><div><h3>Create a test case</h3><p>Click <strong>Create test case</strong>. Enter a title, suite, priority, status, and owner. A title is required. New cases receive a generated TC ID and are added to the top of the list.</p></div></div>
+          <div class="step"><span class="step-num">4</span><div><h3>Edit or delete</h3><p>Use the edit icon to change a case. Use the delete icon to remove it from the current browser workspace. A deleted record is not sent to a server.</p></div></div>
+          <div class="step"><span class="step-num">5</span><div><h3>Change a status quickly</h3><p>Click the status pill in a row to cycle through Passed → Failed → Flaky → Blocked → Passed. Each change updates the last-updated label.</p></div></div>
+          <div class="step"><span class="step-num">6</span><div><h3>Export the case list</h3><p>Click <strong>Export CSV</strong> to download the current collection of test cases as <span class="inline-code">smartqa-test-cases.csv</span>.</p></div></div>
+        </div>
+        <h3 class="subhead">Fields available on a test case</h3>
+        <div class="table-wrap"><table><thead><tr><th>Field</th><th>Purpose / values</th></tr></thead><tbody>
+          <tr><td><strong>Test case title</strong></td><td>Human-readable description of the check. Required.</td></tr>
+          <tr><td><strong>Test suite</strong></td><td>Authentication, Checkout, Search, Profile, Notifications, API, or Dashboard.</td></tr>
+          <tr><td><strong>Priority</strong></td><td>Low, Medium, High, or Critical.</td></tr>
+          <tr><td><strong>Status</strong></td><td>Not run, Passed, Failed, Flaky, or Blocked when creating/editing. The quick status cycle uses Passed, Failed, Flaky, and Blocked.</td></tr>
+          <tr><td><strong>Owner</strong></td><td>Name of the person responsible for the case.</td></tr>
+          <tr><td><strong>Duration / updated</strong></td><td>Display metadata included in the list; duration for a newly created case starts as a dash.</td></tr>
+        </tbody></table></div>
+        <div class="callout"><strong>Note:</strong> These records organize the frontend workspace. Creating a test case does not generate an executable Playwright, Selenium, or Cypress test file.</div>
+      </section>
+
+      <section class="doc-section" id="testruns" data-searchable>
+        <div class="section-head"><span class="section-num">07</span><div><h2>Create and review test runs</h2><p>Test runs record a simulated execution summary using your current test-case collection.</p></div></div>
+        <h3 class="subhead">Start a run</h3>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><div><h3>Open Test runs and click Run tests</h3><p>You can also start a run using the quick action on the Overview dashboard.</p></div></div>
+          <div class="step"><span class="step-num">2</span><div><h3>Choose run configuration</h3><p>Optionally enter a run name, then select a test suite, browser label, and environment label.</p></div></div>
+          <div class="step"><span class="step-num">3</span><div><h3>Start demo run</h3><p>Click <strong>Start demo run</strong>. SmartQA creates a new run record and navigates to the Test runs page.</p></div></div>
+          <div class="step"><span class="step-num">4</span><div><h3>Inspect the run</h3><p>Select a row to open its detail view. Review result counts, pass rate, duration, run ID, suite, browser, environment, and the execution mode.</p></div></div>
+          <div class="step"><span class="step-num">5</span><div><h3>Filter or export history</h3><p>Use All, Failed, or Passed filters. Choose Export to download the run collection as <span class="inline-code">smartqa-test-runs.csv</span>.</p></div></div>
+        </div>
+        <h3 class="subhead">Available configuration values</h3>
+        <div class="table-wrap"><table><thead><tr><th>Setting</th><th>Options</th><th>Current frontend behavior</th></tr></thead><tbody>
+          <tr><td><strong>Test suite</strong></td><td>All test cases, Smoke tests, Regression suite, Checkout suite</td><td>All and Regression use the full current case list. Smoke uses High-priority cases. Checkout uses cases whose suite is Checkout.</td></tr>
+          <tr><td><strong>Browser</strong></td><td>Chromium, Firefox, WebKit</td><td>Stored as configuration metadata; no real browser is launched.</td></tr>
+          <tr><td><strong>Environment</strong></td><td>Staging, Development, Production (read-only)</td><td>Stored as a label; no environment is contacted by this frontend.</td></tr>
+          <tr><td><strong>Run name</strong></td><td>Optional text</td><td>Used to label the run record where provided.</td></tr>
+        </tbody></table></div>
+        <div class="callout red"><strong>Important: demo simulation only.</strong> The frontend does not execute test code or open a browser. Pass/fail/skip totals and duration are generated as sample values. Connect a backend runner to obtain real execution results.</div>
+        <h3 class="subhead">Run detail fields</h3>
+        <p class="paragraph">A run detail panel includes a summary tab (total tests, passed, failed, skipped, pass rate, duration, and run ID) and a Run configuration tab (suite, demo execution mode, environment, and browser). If the run has failures, a shortcut takes you to the Failure analyzer to inspect a log.</p>
+      </section>
+
+      <section class="doc-section" id="reports" data-searchable>
+        <div class="section-head"><span class="section-num">08</span><div><h2>Read reports and quality insights</h2><p>The Reports page combines metrics from saved run records and current test-case statuses.</p></div></div>
+        <div class="card-grid">
+          <article class="card"><h3>Overall pass rate</h3><p>Calculated from the total passed executions divided by total executions in the stored run records.</p></article>
+          <article class="card"><h3>Total executions</h3><p>Sum of the total tests across all saved runs, alongside the number of recorded runs.</p></article>
+          <article class="card"><h3>Failed executions</h3><p>Sum of the failed count across stored run records.</p></article>
+          <article class="card"><h3>AI investigations</h3><p>Number of analysis records saved in the workspace. The label is part of the UI; diagnosis is currently rule-based, not live AI.</p></article>
+        </div>
+        <h3 class="subhead">Filters and exports</h3>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Select 7 days, 30 days, or 90 days using the period selector.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Review the current test-case status distribution for Passed, Failed, Flaky, and Blocked.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Review the latest run summary and use View test runs to open execution history.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Choose Export report to download <span class="inline-code">smartqa-report.json</span>.</li>
+        </ul>
+        <div class="callout red"><strong>Chart limitation:</strong> The execution trend bars are illustrative sample data. They do not represent historical telemetry from the saved runs. Run totals and current status distribution are calculated from the local workspace, but the trend chart should not be used as a production KPI.</div>
+      </section>
+
+      <section class="doc-section" id="settings" data-searchable>
+        <div class="section-head"><span class="section-num">09</span><div><h2>Settings, backups, and reset</h2><p>Configure the local workspace and manage a portable copy of your data.</p></div></div>
+        <h3 class="subhead">Workspace profile</h3>
+        <p class="paragraph">You can update the display name and save it to the local workspace. The email address and workspace name fields are currently disabled sample values; they are not connected to user account management.</p>
+        <h3 class="subhead">Notification preferences</h3>
+        <p class="paragraph">The Settings page provides local preference switches for <strong>Test run completed</strong>, <strong>Failure alerts</strong>, and <strong>Weekly quality summary</strong>. These switches store preference flags in the browser. They do not configure a remote push-notification service or scheduled email delivery.</p>
+        <h3 class="subhead">Appearance</h3>
+        <p class="paragraph">Choose Dark or Light in the Appearance section. The selection is saved in the workspace, so the chosen theme remains after refreshing the page in the same browser profile.</p>
+        <h3 class="subhead">Export a workspace backup</h3>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><div><h3>Open Settings</h3><p>Find the Workspace data panel on the right side (or below the settings sections on a narrow screen).</p></div></div>
+          <div class="step"><span class="step-num">2</span><div><h3>Click Export workspace backup</h3><p>SmartQA downloads <span class="inline-code">smartqa-workspace-backup.json</span> with test cases, runs, analysis history, theme, and display-name data.</p></div></div>
+          <div class="step"><span class="step-num">3</span><div><h3>Store the backup safely</h3><p>Keep it somewhere secure. It may contain copied log text from previous analyses. Do not share it publicly if the logs contain private information.</p></div></div>
+        </div>
+        <h3 class="subhead">Import a workspace backup</h3>
+        <p class="paragraph">Click <strong>Import workspace backup</strong> and select a valid JSON file exported by SmartQA. The import validates that the file includes <span class="inline-code">cases</span> and <span class="inline-code">runs</span> arrays. Import replaces the current workspace data; export a backup first if you need to preserve the current state.</p>
+        <h3 class="subhead">Reset demo data</h3>
+        <p class="paragraph">Choose <strong>Reset workspace data</strong>, review the confirmation message, and click <strong>Confirm reset</strong> only when you intend to restore the starter data. The reset restores the original sample test cases and test runs and clears saved analyses.</p>
+        <div class="callout red"><strong>Warning:</strong> Import and reset can replace current workspace data. Save an export before either operation if you need to keep the current test cases, run history, and analyses.</div>
+      </section>
+
+      <section class="doc-section" id="data" data-searchable>
+        <div class="section-head"><span class="section-num">10</span><div><h2>Where data is saved and privacy</h2><p>This edition works without a backend, so its workspace is local to a browser profile.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Storage key</th><th>What it contains</th></tr></thead><tbody>
+          <tr><td><span class="inline-code">smartqa-v1</span></td><td>Cases, runs, analyses, theme, and display name.</td></tr>
+          <tr><td><span class="inline-code">smartqa-prefs</span></td><td>Notification and UI preference flags.</td></tr>
+        </tbody></table></div>
+        <p class="paragraph">Data is not synchronized between devices, browsers, browser profiles, or users. Clearing site data, changing browser profiles, or using another computer may make the workspace look empty or restore starter content. Use workspace backup export/import to move data manually.</p>
+        <h3 class="subhead">Safe handling recommendations</h3>
+        <ul class="checklist">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Remove passwords, API keys, bearer tokens, cookies, and session identifiers before pasting logs.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Redact customer names, email addresses, phone numbers, user IDs, and other sensitive values where possible.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Protect exported backups because they may include analysis history and original log text.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg> Avoid using a shared/public computer for confidential logs; clear local site data when required by your policy.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" id="troubleshooting" data-searchable>
+        <div class="section-head"><span class="section-num">11</span><div><h2>Troubleshooting and FAQs</h2><p>Common setup and usage issues and how to resolve them.</p></div></div>
+        <details open><summary>Terminal says “npm is not recognized”</summary><div class="detail-body"><p>Install Node.js LTS, close and reopen the terminal, then check that Node and npm are available:</p><div class="codebox"><div class="codehead"><span>TERMINAL</span><button class="copy-btn">Copy command</button></div><pre><code>node -v
+npm -v</code></pre></div></div></details>
+        <details><summary>Port 5173 is already in use</summary><div class="detail-body"><p>Vite normally offers another available port. Use the exact localhost URL shown in your terminal rather than assuming the port is always 5173.</p></div></details>
+        <details><summary>The browser shows a blank page or icons are missing</summary><div class="detail-body"><p>Confirm that dependencies installed successfully, then run <span class="inline-code">npm install</span> again. Check the browser console and terminal for build/runtime errors. Confirm <span class="inline-code">lucide-react</span> is installed and restart the Vite server.</p></div></details>
+        <details><summary>The analyzer says “Unclassified failure”</summary><div class="detail-body"><p>The text did not match one of the eight current pattern rules. Paste a larger context containing the first exception, test name, stack trace, environment, and related request/response data. A developer can add a rule in <span class="inline-code">src/analyzer.js</span> and add a test in <span class="inline-code">tests/analyzer.test.js</span>.</p></div></details>
+        <details><summary>The analyzer rejects my input</summary><div class="detail-body"><p>Provide at least 12 characters. For uploads, use a supported log/text file type and keep the file at or below 5 MB.</p></div></details>
+        <details><summary>Copy to clipboard does not work</summary><div class="detail-body"><p>Clipboard access generally requires localhost or HTTPS and browser permission. Open the app at the Vite localhost URL or a secure deployment and allow clipboard access.</p></div></details>
+        <details><summary>My test cases or analyses disappeared</summary><div class="detail-body"><p>Check that you are using the same browser and profile. The project stores data in localStorage. If site data was cleared, restore a previously exported SmartQA JSON backup. Without a backup, browser-cleared data cannot be recovered by the frontend.</p></div></details>
+        <details><summary>My imported backup does not load</summary><div class="detail-body"><p>Choose a valid JSON backup file exported by SmartQA. Confirm it parses as JSON and contains <span class="inline-code">cases</span> and <span class="inline-code">runs</span> arrays. Export the current workspace before retrying, because a successful import replaces current workspace data.</p></div></details>
+        <details><summary>Why does clicking Run tests not open a browser?</summary><div class="detail-body"><p>This is expected for the frontend demo. It creates a simulated run record only. Real execution needs a backend API and an isolated test runner such as Playwright, Selenium, or Cypress.</p></div></details>
+        <details><summary>Why do the report trend bars not match my run history?</summary><div class="detail-body"><p>The chart is illustrative sample data. Totals and recent run summaries use stored run records, but the trend bars are not built from run history in this version.</p></div></details>
+      </section>
+
+      <section class="doc-section" id="technical" data-searchable>
+        <div class="section-head"><span class="section-num">12</span><div><h2>Technical reference</h2><p>Project structure and core implementation details for developers.</p></div></div>
+        <h3 class="subhead">Technology stack</h3>
+        <div class="table-wrap"><table><thead><tr><th>Layer</th><th>Technology</th><th>Role</th></tr></thead><tbody>
+          <tr><td>UI framework</td><td>React</td><td>Renders the dashboard and its interactive pages.</td></tr>
+          <tr><td>Build tool / dev server</td><td>Vite</td><td>Runs the local development server and builds production assets.</td></tr>
+          <tr><td>Language</td><td>JavaScript + JSX</td><td>Application behavior and UI components.</td></tr>
+          <tr><td>Icons</td><td>Lucide React</td><td>Vector icon components.</td></tr>
+          <tr><td>Styling</td><td>Custom CSS</td><td>Responsive layout, components, and theme styling.</td></tr>
+          <tr><td>Browser persistence</td><td>localStorage</td><td>Saves workspace data and preferences locally.</td></tr>
+          <tr><td>Tests</td><td>Node.js built-in test runner</td><td>Validates the local analyzer's pattern rules and input behavior.</td></tr>
+        </tbody></table></div>
+        <h3 class="subhead">Project structure</h3>
+        <div class="codebox"><div class="codehead"><span>FOLDER TREE</span><button class="copy-btn">Copy structure</button></div><pre><code>smartqa/
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── data/
+│   │   └── seed.js              # Starter cases and sample logs
+│   ├── App.jsx                  # Pages, state, modals, persistence, exports
+│   ├── analyzer.js              # Rule-based failure analyzer
+│   ├── main.jsx                 # React application entry point
+│   └── styles.css               # Responsive styles and themes
+├── tests/
+│   └── analyzer.test.js         # Diagnostic-engine tests
+├── docs/
+│   ├── USER_GUIDE.md
+│   ├── TECHNICAL_GUIDE.md
+│   └── BACKEND_INTEGRATION.md
+├── index.html
+├── package.json
+└── README.md</code></pre></div>
+        <h3 class="subhead">Analyzer logic</h3>
+        <p class="paragraph">The <span class="inline-code">analyzeLog(rawLog)</span> function in <span class="inline-code">src/analyzer.js</span> trims the input, rejects logs shorter than 12 characters, applies regular-expression patterns, sorts matches by a heuristic score, and returns up to three findings. A finding includes category, severity, confidence score, likely cause, fix list, and an example code snippet. If no rules match, it returns an Unclassified failure result.</p>
+        <p class="paragraph">The confidence formula is a simple rule count score: a matching signature starts at 74 and increases by 6 for each matching occurrence, up to a cap of 96. It is not statistically calibrated. The included analyzer tests cover eight known categories, an unknown-pattern fallback, and short-input validation; they do not run browser UI tests or execute an automation suite.</p>
+        <h3 class="subhead">Run the included tests</h3>
+        <div class="codebox"><div class="codehead"><span>TERMINAL</span><button class="copy-btn">Copy commands</button></div><pre><code>npm test
+npm run build</code></pre></div>
+        <p class="paragraph">For a static deployment, use <span class="inline-code">npm run build</span> and publish the generated <span class="inline-code">dist/</span> directory to a host such as Vercel, Netlify, or another static web server.</p>
+      </section>
+
+      <section class="doc-section" id="backend" data-searchable>
+        <div class="section-head"><span class="section-num">13</span><div><h2>Connect real AI analysis and test automation</h2><p>Production features require a backend service. Keep API keys, model credentials, and runner secrets on the server—not in browser code.</p></div></div>
+        <h3 class="subhead">Recommended production architecture</h3>
+        <div class="codebox"><div class="codehead"><span>HIGH-LEVEL ARCHITECTURE</span><button class="copy-btn">Copy architecture</button></div><pre><code>React + Vite frontend
+   ├── POST /api/v1/analyses
+   │       └── API service → LLM / diagnostic service
+   ├── /api/v1/test-cases
+   │       └── API service → relational database
+   ├── /api/v1/test-runs
+   │       └── Queue → isolated Playwright / Selenium worker
+   └── /api/v1/reports
+           └── Reporting service / database</code></pre></div>
+        <h3 class="subhead">Suggested API endpoints</h3>
+        <div class="table-wrap"><table><thead><tr><th>Method</th><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
+          <tr><td>POST</td><td><span class="inline-code">/api/v1/analyses</span></td><td>Submit sanitized log text and metadata; return structured findings.</td></tr>
+          <tr><td>GET</td><td><span class="inline-code">/api/v1/test-cases</span></td><td>List test cases with optional status/search filters.</td></tr>
+          <tr><td>POST</td><td><span class="inline-code">/api/v1/test-cases</span></td><td>Create a test case.</td></tr>
+          <tr><td>PATCH / DELETE</td><td><span class="inline-code">/api/v1/test-cases/:id</span></td><td>Update or remove a test case.</td></tr>
+          <tr><td>POST</td><td><span class="inline-code">/api/v1/test-runs</span></td><td>Queue a real run and return a run ID.</td></tr>
+          <tr><td>GET</td><td><span class="inline-code">/api/v1/test-runs/:id</span></td><td>Retrieve run status, result counts, and duration.</td></tr>
+          <tr><td>GET</td><td><span class="inline-code">/api/v1/reports/quality</span></td><td>Return report aggregates for a date range.</td></tr>
+        </tbody></table></div>
+        <h3 class="subhead">Recommended integration steps</h3>
+        <ol class="paragraph" style="padding-left:22px">
+          <li>Add a frontend environment variable such as <span class="inline-code">VITE_API_BASE_URL</span> for the public API base URL.</li>
+          <li>Create an API client to handle requests, authentication headers, timeouts, and normalized errors.</li>
+          <li>Replace local <span class="inline-code">analyzeLog()</span> execution with a request to the analysis endpoint, keeping the response shape compatible with the UI.</li>
+          <li>Replace local test-case mutations with authenticated API calls.</li>
+          <li>Replace simulated test-run creation with a queued backend run and poll its status or receive progress via WebSockets/SSE.</li>
+          <li>Use persisted run telemetry for reports rather than illustrative chart values.</li>
+          <li>Add loading states, authorization, audit logs, privacy redaction, and error handling.</li>
+        </ol>
+        <div class="callout red"><strong>Security essentials:</strong> Never expose an LLM provider key or runner credential in a <span class="inline-code">VITE_*</span> variable. Frontend environment variables are visible in the built client. Authenticate requests, enforce workspace authorization, sanitize logs, keep artifacts private, rate-limit analysis/run creation, and execute untrusted test code in isolated workers with resource limits.</div>
+      </section>
+
+      <div class="empty-search" id="emptySearch"><strong>No matching guide sections</strong><span>Try a different keyword, such as “upload”, “backup”, “test run”, or “timeout”.</span></div>
+
+      <footer class="footer"><div><strong>SmartQA — AI-Powered Testing Assistant</strong><br>Complete User Guide · Orange & White Edition</div><div>Designed for the React + Vite frontend demo<br><a href="#top">Back to top ↑</a></div></footer>
+    </main>
+  </div>
+  <button class="back-top" id="backTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg></button>
+  <noscript><p style="padding:15px;background:#fff1e7;color:#8a3b0a">JavaScript is disabled. The guide content is still available; interactive search and copy buttons require JavaScript.</p></noscript>
+  <script>
+    const $ = (selector, root=document) => root.querySelector(selector);
+    const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+    const progress = $('#topProgress');
+    const backTop = $('#backTop');
+    function updateScrollUI(){
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progress.style.width = `${pct}%`;
+      backTop.classList.toggle('show', window.scrollY > 450);
+    }
+    window.addEventListener('scroll', updateScrollUI, {passive:true});
+    updateScrollUI();
+    $('#printBtn').addEventListener('click', () => window.print());
+    backTop.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+    // Copy the code text shown in each code panel.
+    $$('.copy-btn').forEach(button => button.addEventListener('click', async () => {
+      const code = $('code', button.closest('.codebox'));
+      const value = code ? code.innerText : '';
+      try {
+        await navigator.clipboard.writeText(value);
+        const old = button.textContent;
+        button.textContent = 'Copied!';
+        setTimeout(() => button.textContent = old, 1400);
+      } catch {
+        const area = document.createElement('textarea');
+        area.value = value; document.body.appendChild(area); area.select();
+        try { document.execCommand('copy'); button.textContent = 'Copied!'; }
+        catch { button.textContent = 'Select code to copy'; }
+        area.remove(); setTimeout(() => button.textContent = 'Copy', 1400);
+      }
+    }));
+
+    // Search only the top-level guide sections and keep the matching TOC entries visible.
+    const search = $('#guideSearch');
+    const sections = $$('.doc-section, #overview');
+    const tocLinks = $$('#toc a');
+    const emptySearch = $('#emptySearch');
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      let visible = 0;
+      sections.forEach(section => {
+        const match = !q || section.innerText.toLowerCase().includes(q);
+        section.classList.toggle('hidden-by-search', !match);
+        if (match) visible++;
+        const link = tocLinks.find(a => a.getAttribute('href') === `#${section.id}`);
+        if (link) link.classList.toggle('hidden-by-search', !match);
+      });
+      emptySearch.classList.toggle('show', visible === 0);
+    });
+
+    // Responsive navigation drawer.
+    const sidebar = $('#sidebar');
+    $('#menuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
+    tocLinks.forEach(link => link.addEventListener('click', () => sidebar.classList.remove('open')));
+    document.addEventListener('click', event => {
+      if (window.innerWidth <= 760 && sidebar.classList.contains('open') && !sidebar.contains(event.target) && !$('#menuBtn').contains(event.target)) sidebar.classList.remove('open');
+    });
+
+    // Highlight the current section in the table of contents.
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const current = `#${entry.target.id}`;
+          tocLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === current));
+        });
+      }, {rootMargin:'-20% 0px -68% 0px',threshold:0});
+      sections.forEach(section => observer.observe(section));
+    }
+  </script>
+</body>
+</html>
